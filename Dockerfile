@@ -2,14 +2,14 @@
 # Én proces: serveren leverer også siderne på samme port. Alt bundles med esbuild, så det færdige image
 # ikke har node_modules. Data (den gemte adresse) ligger i /app/data, som monteres som volume.
 
-FROM node:24-bookworm-slim AS build
+FROM node:24-trixie-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:24-bookworm-slim
+FROM node:24-trixie-slim
 # npm, npx, corepack og yarn køres aldrig i drift, men deres pakker gav de fleste fund i sikkerhedsscannet (summer-hub/docs/team/EMNER.md).
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
     /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg

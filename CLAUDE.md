@@ -60,6 +60,8 @@ npm run dev            # genbygger siderne ved ændringer
 
 ## Status
 
+**v2.3.8 (16. december 2026): Debian 13.** Appen kører på `node:24-trixie-slim`.
+
 **v2.3.7 (26. november 2026): HSTS og `Cross-Origin-Resource-Policy` på den offentlige udgave** (hub'ens idé 82). Sikkerhedshovederne kommer nu fra
 `backend/security-headers.ts`, en kopi af hub'ens `common/security-headers.ts`; appens egen CSP er uændret.
 
