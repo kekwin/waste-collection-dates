@@ -124,8 +124,7 @@
   padding: 0 clamp(16px, 3vw, 56px) 64px;
 }
 :root[data-design="sommerhimmel"] .sh-bar {
-  position: sticky;
-  top: 10px;
+  position: relative; /* Ligger øverst på siden og scroller med, så den aldrig dækker indholdet. */
   z-index: 10;
   display: flex;
   flex-wrap: wrap;
@@ -210,11 +209,6 @@
   background: color-mix(in oklab, var(--sh-active) 14%, transparent);
   color: var(--ink);
   font-weight: 700;
-}
-@media (max-width: 699px) {
-  :root[data-design="sommerhimmel"] .sh-bar {
-    top: 6px;
-  }
 }
 
 /* ---------- App-skifteren (Kewins valg, 14. oktober 2026) ----------
