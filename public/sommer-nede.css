@@ -1,0 +1,204 @@
+/* KOPI af summer-hub/design/nede/sommer-nede.css – ret den i hub'en og kør `node scripts/sync-shared.mjs` dér. */
+/*
+ * Beskeden, når appen er stoppet eller ikke kan nås (sommer-nede.js). Står alene: sommer-nede.html vises, mens appens egne filer ikke kan
+ * hentes, og nogle apps bruger navnene i sommer-ui.css til andet.
+ */
+@font-face {
+  font-family: "Sommer Nede";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(/fonts/plus-jakarta-sans.woff2) format("woff2");
+}
+@property --nede-p {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.nede {
+  --nede-bg: #fff;
+  --nede-ink: #1b1a2e;
+  --nede-ink-2: #4d4a66;
+  --nede-track: #eceaf5;
+  box-sizing: border-box;
+  color: var(--nede-ink);
+  font: 500 16px/1.4 "Sommer Nede", system-ui, sans-serif;
+  text-align: center;
+}
+html[data-theme="dark"] .nede {
+  --nede-bg: #1a1e34;
+  --nede-ink: #f3f2ff;
+  --nede-ink-2: #c3c1de;
+  --nede-track: #2b3050;
+}
+dialog.nede {
+  width: min(340px, calc(100vw - 48px));
+  margin: auto;
+  padding: 28px 22px 18px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--nede-bg);
+  box-shadow: 0 24px 60px -18px rgba(60, 50, 120, 0.6);
+}
+dialog.nede:focus {
+  outline: none;
+}
+dialog.nede::backdrop {
+  background: rgba(243, 240, 250, 0.45);
+  -webkit-backdrop-filter: blur(5px) saturate(0.7);
+  backdrop-filter: blur(5px) saturate(0.7);
+}
+html[data-theme="dark"] dialog.nede::backdrop {
+  background: rgba(11, 14, 29, 0.55);
+}
+
+/* Ringen (og bjælken i den lille besked) fyldes hurtigt først og standser før fuld: hvor længe det varer, vides ikke. */
+.nede .nede-ring {
+  --nede-p: 92%;
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--nede-c) var(--nede-p), var(--nede-track) 0);
+  animation: nede-fill 60s cubic-bezier(0.1, 0.7, 0.3, 1) var(--nede-delay, 0s);
+}
+.nede:is([data-kind="gone"], [data-kind="long"]) .nede-ring {
+  --nede-p: 0%;
+  animation: none;
+}
+@keyframes nede-fill {
+  from { --nede-p: 0%; }
+}
+.nede .nede-icon {
+  display: grid;
+  place-items: center;
+  width: 83%;
+  height: 83%;
+  border-radius: 50%;
+  background: var(--nede-bg);
+}
+.nede .nede-icon svg {
+  width: auto;
+  max-width: 56%;
+  height: 46%;
+  fill: var(--nede-c);
+  animation: nede-nod 2.4s ease-in-out infinite;
+}
+.nede[data-kind="gone"] .nede-icon svg {
+  fill: var(--nede-ink-2);
+  animation: none;
+}
+@keyframes nede-nod {
+  0%, 60%, 100% { transform: rotate(0); }
+  70% { transform: rotate(-9deg); }
+  82% { transform: rotate(7deg); }
+  92% { transform: rotate(-3deg); }
+}
+.nede .nede-title {
+  margin: 18px 0 6px;
+  color: var(--nede-ink);
+  font: 800 22px/1.2 "Sommer Nede", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.nede .nede-text {
+  margin: 0;
+  color: var(--nede-ink-2);
+  font-size: 16px;
+}
+.nede .nede-ok {
+  margin: 16px 0 0;
+  min-width: 120px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--nede-track);
+  color: var(--nede-ink);
+  font: 700 15px/1.2 "Sommer Nede", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* Den lille besked nederst efter "Ok". Tryk går igennem den til siden. */
+.nede-small {
+  position: fixed;
+  z-index: 2147483000;
+  left: 0;
+  right: 0;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  gap: 4px 14px;
+  width: min(420px, calc(100vw - 28px));
+  margin: 0 auto;
+  padding: 12px 18px 16px 12px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--nede-bg);
+  box-shadow: 0 18px 40px -14px rgba(60, 50, 120, 0.55);
+  text-align: left;
+  pointer-events: none;
+}
+.nede-small .nede-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--nede-c) 16%, var(--nede-bg));
+}
+.nede-small .nede-title {
+  margin: 0;
+  font-size: 17px;
+}
+.nede-small .nede-text {
+  font-size: 14px;
+}
+.nede-small .nede-bar {
+  position: absolute;
+  inset: auto 0 0;
+  --nede-p: 92%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--nede-c) var(--nede-p), var(--nede-track) 0);
+  animation: nede-fill 60s cubic-bezier(0.1, 0.7, 0.3, 1) var(--nede-delay, 0s);
+}
+.nede-small:is([data-kind="gone"], [data-kind="long"]) .nede-bar {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nede :is(.nede-ring, .nede-bar, .nede-icon svg) { animation: none; }
+}
+
+/* Hele siden, når appen åbnes, mens den er stoppet. */
+html[data-nede] body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background:
+    radial-gradient(1100px 620px at 0% 0%, #ffd9c6 0%, transparent 62%),
+    radial-gradient(1000px 700px at 100% 0%, #cfe2ff 0%, transparent 62%),
+    radial-gradient(900px 700px at 50% 100%, #e4dbff 0%, transparent 62%),
+    #f3f0fa;
+}
+html[data-nede][data-theme="dark"] body {
+  background:
+    radial-gradient(1100px 620px at 0% 0%, #3b1d4c 0%, transparent 62%),
+    radial-gradient(1000px 700px at 100% 0%, #11305c 0%, transparent 62%),
+    #0b0e1d;
+}
+main.nede {
+  padding: 28px;
+}
+main.nede .nede-ring {
+  width: 190px;
+  height: 190px;
+}
+main.nede .nede-title {
+  margin: 24px 0 8px;
+  font-size: 27px;
+}
+main.nede .nede-text {
+  max-width: 300px;
+  font-size: 17px;
+}

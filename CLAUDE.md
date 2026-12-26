@@ -60,6 +60,8 @@ npm run dev            # genbygger siderne ved ændringer
 
 ## Status
 
+**v2.3.9 (26. december 2026): besked, når appen er stoppet.** Et kort siger, om appen får en ny version, tager backup eller mangler forbindelse; "Ok" gør det til en lille besked nederst. Åbnes appen imens, viser en service worker en gemt side (`public/sommer-nede*`, kopier af hub'ens `design/nede/`).
+
 **v2.3.8 (16. december 2026): Debian 13.** Appen kører på `node:24-trixie-slim`.
 
 **v2.3.7 (26. november 2026): HSTS og `Cross-Origin-Resource-Policy` på den offentlige udgave** (hub'ens idé 82). Sikkerhedshovederne kommer nu fra
